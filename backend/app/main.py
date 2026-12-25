@@ -3,6 +3,7 @@ import asyncio
 import logging
 import httpx
 import sqlite3
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from contextlib import asynccontextmanager, suppress
 from typing import Any
@@ -152,14 +153,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
 
     app.include_router(historical_router)
-
-    @app.get("/")
-    def api_root():
-        return {
-            "name": "Krikbuzz Live API",
-            "docs": "/docs",
-            "health": "/api/health",
-        }
 
     def current_user(
         authorization: str | None = Header(default=None),
@@ -1032,6 +1025,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             pass
         finally:
             await hub.unsubscribe(matchId, websocket)
+
+    frontend_dist = Path(__file__).resolve().parents[1] / "frontend_dist"
+    app.frontend("/", directory=str(frontend_dist))
 
     return app
 
