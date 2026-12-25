@@ -1,0 +1,57 @@
+/backups/
+/database/*.db
+/database/*.db-shm
+/database/*.db-wal
+/frontend/.env
+# Local secrets
+backend/.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Database
+database/
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups and logs
+backups/
+*.bak
+*.backup
+*.log
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local project backups
+Krikbuzz-Frontend-Backup-*/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Large local cricket dataset
+dataset/raw/
+
+# Local recovery copies
+backend/recovery_backup_*/
+
+# Local dataset archives
+dataset/*.zip
