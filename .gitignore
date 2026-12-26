@@ -55,3 +55,6 @@ backend/recovery_backup_*/
 
 # Local dataset archives
 dataset/*.zip
+
+backend/app/main.py.before_railway_backup
+backend/frontend_dist/
